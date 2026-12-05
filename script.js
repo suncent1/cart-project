@@ -23,7 +23,11 @@ function renderCart(){
     itemsToShow = cart;
     
   }
-  const htmlStringCart = itemsToShow.map(function(n){return `<li>${n.title} - ${n.price} руб. ${n.qty} шт. ${n.inStock ? '' : "[нет в наличии]"}</li>`}).join('')
+  const htmlStringCart = itemsToShow.map(function(n) {
+    
+    const leftPart = `<span>${n.title} ${n.inStock ? '' : '<span class="out-of-stock">[нет в наличии]</span>'}</span>`;
+    const rightPart = `<span>${n.price} руб. / ${n.qty} шт.</span>`; 
+    return `<li>${leftPart} ${rightPart}</li>`;}).join('');
     cartList.innerHTML = htmlStringCart;
 }
 
