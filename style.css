@@ -65,7 +65,13 @@ button {
   transition: background-color 0.2s;
   margin-bottom: 20px;
 }
-
+.btn-delete{
+  background-color: rgb(237, 156, 156);
+}
+.btn-delete:hover{
+  background-color: red;
+  
+}
 button:hover {
   background-color: #ff00d9;
 }
